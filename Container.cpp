@@ -91,8 +91,8 @@ void Container::display() const
     cout << "Container contents: " << endl;
     for (int i = 0; i < current_size_; i++)
     {
-        cout << " Device #" << i + 1 << ": ";
-        data_[i].device.get_status();
+
+        cout << " Device #" << i + 1 << ": " << data_[i].device << endl;
     }
  }
 bool Container::remove(int index)
@@ -129,11 +129,11 @@ void Container::sort_by_paper_count()
     {
         for (int j = 0; j < current_size_ - 1 - i; j++)
         {
-            if (data_[j].device.get_paper_count() > data_[j + 1].device.get_paper_count())
-            {
+            
+            if (data_[j + 1].device < data_[j].device) {
                 Element temp = data_[j];
                 data_[j] = data_[j + 1];
-                data_[j] = temp;
+                data_[j + 1] = temp;
             }
         }
     }
@@ -177,16 +177,21 @@ int Container::find_index_by_condition(const char* model) const {
         cout << "Ошибка: контейнер пуст!" << endl;
         return -1;
     }
+
+    // Создаём временный объект для сравнения
+    Printing_Devices temp(model, deviceType::Inkjet, 0);
+    
     // Перебираем элементы
     for (int i = 0; i < current_size_; i++) {
-        // Сравниваем модель устройства с заданной
-        if (strcmp(data_[i].device.get_model(), model) == 0) {
+        if (data_[i].device == temp) {
             return i;  // Возвращаем индекс первого найденного
         }
     }
+
     cout << "Устройство с моделью " << model << " не найдено." << endl;
     return -1;  // Если не найдено, возвращаем -1
 }
+
 
 
 int Container::get_size() const {
@@ -204,6 +209,25 @@ void Container::print_array(Printing_Devices* arr, int size)
         cout << " Device #" << i + 1 << ": ";
         arr[i].get_status();
 	}
+}
+
+Printing_Devices& Container::operator[](int index)
+{
+    if (index < 0 || index >= current_size_)
+    {
+        cout << "Error, index out of range" << endl;
+        return data_[0].device;
+    }
+    return data_[index].device;
+}
+const Printing_Devices& Container::operator[](int index) const
+{
+    if (index < 0 || index >= current_size_)
+    {
+        cout << "Error, index out of range" << endl;
+        return data_[0].device;
+    }
+    return data_[index].device;
 }
 
 

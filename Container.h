@@ -43,4 +43,7 @@ public:
 
     int get_size() const;
     static void print_array(Printing_Devices* arr, int size);
+
+    Printing_Devices& operator[](int index);
+    const Printing_Devices& operator[](int index) const;
 };

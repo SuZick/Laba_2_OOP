@@ -21,7 +21,7 @@ int main() {
 
 	cout << "Deleting printer at index 1..." << endl;
 	cont.remove(1);
-
+	
 	cout << "Trying to delete printer at invalid index 10..." << endl;
 	cout << cont.remove(10) << endl;
 

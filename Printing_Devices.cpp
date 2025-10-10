@@ -115,3 +115,35 @@ deviceType Printing_Devices::get_type() const {
 int Printing_Devices::get_paper_count() const {
     return paper_count_;
 }
+
+std::ostream& operator<<(std::ostream& os, const Printing_Devices& dev) {
+    os << "Model: " << (dev.model_ ? dev.model_ : "null")
+        << ", Type: " << dev.get_type_name()
+        << ", Paper count: " << dev.paper_count_
+        << ", Status: " << (dev.status_ ? "Turned on" : "Turned off");
+    return os;
+}
+
+bool Printing_Devices:: operator<(const Printing_Devices& other) const
+{
+    return this->paper_count_ < other.paper_count_;
+}
+bool Printing_Devices:: operator==(const Printing_Devices& other) const
+{
+    return (strcmp(this->model_, other.model_) == 0 && (this->type_ == other.type_));
+}
+
+Printing_Devices& Printing_Devices::operator=(const Printing_Devices& other) {
+    if (this == &other) return *this; // защита от самоприсваивания
+
+    delete[] model_; // освобождаем старую память
+
+    type_ = other.type_;
+    paper_count_ = other.paper_count_;
+    status_ = other.status_;
+
+    model_ = new char[strlen(other.model_) + 1];
+    strcpy(model_, other.model_);
+
+    return *this;
+}
