@@ -1,5 +1,6 @@
 #include "Container.h"
 #include <iostream>
+#include <cstring>
 using namespace std;
 
 
@@ -21,7 +22,7 @@ void Container::init(int size)
 }
 
 
-// Конструктор по умолчанию
+// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
 Container::Container()
     : max_size_(10)
 {
@@ -40,7 +41,7 @@ Container::Container(const Container& other)
     : max_size_(0)
 {
     init(other.max_size_);
-    if (max_size_ = 0)
+    if (max_size_ == 0)
     {
         cout << "Error, size is't correct" << endl;
         return;
@@ -103,7 +104,7 @@ bool Container::remove(int index)
         return false;
     }
 
-    if (index >= current_size_ || index == 0)
+    if (index >= current_size_ || index < 0)
     {
         cout << "Error, inccorect index" << endl;
         return false;
@@ -115,6 +116,7 @@ bool Container::remove(int index)
     }
 
     current_size_--;
+    return true;
 }
 
 void Container::sort_by_paper_count()
@@ -133,7 +135,7 @@ void Container::sort_by_paper_count()
             {
                 Element temp = data_[j];
                 data_[j] = data_[j + 1];
-                data_[j] = temp;
+                data_[j + 1] = temp;
             }
         }
     }
@@ -151,17 +153,16 @@ int Container::search_by_type(deviceType type) const
         {
             return i;
         }
-
-        cout << "Device with type " << static_cast<int>(type) << " could not find " << endl;
-        return -1;
     }
+    cout << "Device with type " << static_cast<int>(type) << " could not find " << endl;
+    return -1;
 }
 Printing_Devices* Container::to_array() const
 {
     if (is_empty())
     {
         cout << "Error, container is empty" << endl;
-
+        return nullptr;
     }
 
     Printing_Devices* result = new Printing_Devices[current_size_];
@@ -169,23 +170,23 @@ Printing_Devices* Container::to_array() const
     {
         result[i] = data_[i].device;
     }
-    return nullptr;
+    return result;
 }
 int Container::find_index_by_condition(const char* model) const {
-    // Проверяем, пуст ли контейнер
+    // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ, пїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
     if (is_empty()) {
-        cout << "Ошибка: контейнер пуст!" << endl;
+        cout << "пїЅпїЅпїЅпїЅпїЅпїЅ: пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ!" << endl;
         return -1;
     }
-    // Перебираем элементы
+    // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
     for (int i = 0; i < current_size_; i++) {
-        // Сравниваем модель устройства с заданной
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
         if (strcmp(data_[i].device.get_model(), model) == 0) {
-            return i;  // Возвращаем индекс первого найденного
+            return i;  // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
         }
     }
-    cout << "Устройство с моделью " << model << " не найдено." << endl;
-    return -1;  // Если не найдено, возвращаем -1
+    cout << "пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ " << model << " пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ." << endl;
+    return -1;  // пїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ, пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ -1
 }
 
 
