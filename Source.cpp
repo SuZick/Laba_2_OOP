@@ -31,10 +31,10 @@ int main() {
 
 	cout << "Finding device with type Inkjet..." << endl;
 	int index = cont.search_by_type(deviceType::Inkjet);
-	cout << "Find deviice with type Ijnket..." << index << endl;
+	cout << "Find device with type Inkjet at index: " << index << endl;
 
 	cout << "Finding device with model HP Laser 436" << endl;
-	index = cont.find_index_by_condition("HP Laser 436");// Вспомогательный поиск
+	index = cont.find_index_by_condition("HP Laser 436");// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ
 	cout << "Find device with model HP Laser 436 at index: " << index << endl;
 
 	cout << "Get and Display array devices..." << endl;
